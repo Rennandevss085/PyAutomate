@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Automations | Escale seu Negócio</title>
+    <meta name="description" content="Serviços de automação com Python. Elimine tarefas repetitivas, economize tempo e foque no crescimento do seu negócio.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#10a37f', // Cor estilo OpenAI/ChatGPT (verde/teal)
+                            dark: '#0d8c6c',
+                            accent: '#3b82f6' // Azul para contrastes
+                        },
+                        darkbg: {
+                            DEFAULT: '#111111', // Fundo quase preto
+                            secondary: '#1a1a1a' // Fundo de seções alternadas
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Ajustes finos que o Tailwind base não cobre */
+        body { font-family: 'Inter', sans-serif; }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, #333333 1px, transparent 1px), linear-gradient(to bottom, #333333 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);
+        }
+    </style>
+</head>
+
+<body class="bg-darkbg text-gray-200 antialiased">
+
+    <header class="fixed w-full z-50 bg-darkbg/80 backdrop-blur-md border-b border-white/10 py-4">
+        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tighter flex items-center gap-2">
+                <i data-lucide="terminal" class="text-brand w-8 h-8"></i>
+                <span>PyAutomate<span class="text-brand">.</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#problema" class="hover:text-brand transition-colors">O Problema</a>
+                <a href="#solucoes" class="hover:text-brand transition-colors">Soluções</a>
+                <a href="#processo" class="hover:text-brand transition-colors">Como Funciona</a>
+                <a href="#contato" class="bg-brand hover:bg-brand-dark text-white px-5 py-2.5 rounded-md transition-all duration-300 shadow-lg shadow-brand/20">
+                    Agendar Consultoria Gratuita
+                </a>
+            </nav>
+
+            <button id="menu-btn" class="md:hidden p-2">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-darkbg-secondary p-6 absolute w-full border-b border-white/10">
+             <div class="flex flex-col gap-4 text-center">
+                <a href="#problema" class="block py-2 hover:text-brand">O Problema</a>
+                <a href="#solucoes" class="block py-2 hover:text-brand">Soluções</a>
+                <a href="#processo" class="block py-2 hover:text-brand">Como Funciona</a>
+                 <a href="#contato" class="block bg-brand text-white px-5 py-3 rounded-md mt-2">
+                    Agendar Consultoria
+                </a>
+             </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+            <div class="absolute inset-0 bg-grid-pattern opacity-20 -z-10"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand/30 rounded-full blur-[120px] -z-10"></div>
+
+            <div class="container mx-auto px-6 md:px-12 text-center">
+                <span class="inline-block py-1 px-3 rounded-full bg-white/5 border border-white/10 text-brand text-sm font-medium mb-6 animate-fade-in-up">
+                    Potencialize seu negócio com Python
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400 animate-fade-in-up" style="animation-delay: 0.1s;">
+                    Pare de trabalhar <br class="hidden md:block">como um robô.
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 animate-fade-in-up" style="animation-delay: 0.2s;">
+                    Eu crio automações personalizadas em Python que eliminam tarefas manuais, reduzem erros e liberam você para focar no que realmente importa: <strong>o crescimento da sua empresa.</strong>
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.3s;">
+                    <a href="#contato" class="bg-brand hover:bg-brand-dark text-white text-lg px-8 py-4 rounded-md font-semibold transition-all duration-300 shadow-xl shadow-brand/25 flex items-center justify-center gap-2">
+                        Quero Automatizar
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#solucoes" class="bg-white/5 hover:bg-white/10 text-white border border-white/10 text-lg px-8 py-4 rounded-md font-semibold transition-all duration-300 flex items-center justify-center gap-2">
+                        Ver Soluções
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="problema" class="py-20 bg-darkbg-secondary border-y border-white/5">
+            <div class="container mx-auto px-6 md:px-12">
+                 <div class="max-w-3xl mx-auto text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">O custo oculto do trabalho manual</h2>
+                    <p class="text-gray-400 text-lg">
+                        Sua equipe passa horas copiando e colando dados, gerando relatórios no Excel ou movendo arquivos? Isso não é apenas chato, é caro.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-darkbg p-8 rounded-xl border border-white/5 hover:border-red-500/30 transition-all duration-300">
+                        <div class="bg-red-500/10 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                            <i data-lucide="clock-4" class="text-red-500 w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Perda de Tempo Precioso</h3>
+                        <p class="text-gray-400">Horas gastas em tarefas que não geram receita direta, atrasando projetos estratégicos.</p>
+                    </div>
+                    <div class="bg-darkbg p-8 rounded-xl border border-white/5 hover:border-red-500/30 transition-all duration-300">
+                        <div class="bg-red-500/10 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                            <i data-lucide="alert-triangle" class="text-red-500 w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Erros Humanos Inevitáveis</h3>
+                        <p class="text-gray-400">Um dígito errado em uma planilha pode custar caro. Robôs não cometem erros de digitação.</p>
+                    </div>
+                    <div class="bg-darkbg p-8 rounded-xl border border-white/5 hover:border-red-500/30 transition-all duration-300">
+                         <div class="bg-red-500/10 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                            <i data-lucide="bar-chart-down" class="text-red-500 w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Gargalos Operacionais</h3>
+                        <p class="text-gray-400">Processos manuais não escalam. Quando a demanda aumenta, sua equipe fica sobrecarregada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucoes" class="py-24">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="max-w-3xl mx-auto text-center mb-16">
+                    <span class="text-brand font-medium uppercase tracking-wider text-sm">Minhas Soluções</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-6">Python é o novo funcionário do mês.</h2>
+                    <p class="text-gray-400 text-lg">
+                        Desenvolvo scripts e bots sob medida que funcionam 24/7, com precisão cirúrgica.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="group p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1">
+                        <i data-lucide="database" class="text-brand w-10 h-10 mb-6 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-2xl font-bold mb-3">Automação de Planilhas e Dados</h3>
+                        <p class="text-gray-400 mb-4">Adeus ao Excel manual. Processamento automático de CSVs, geração de relatórios complexos e limpeza de bases de dados em segundos.</p>
+                        <ul class="text-sm text-gray-500 space-y-2">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Relatórios Financeiros Automáticos</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Consolidação de Arquivos</li>
+                        </ul>
+                    </div>
+
+                    <div class="group p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1">
+                        <i data-lucide="globe" class="text-brand w-10 h-10 mb-6 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-2xl font-bold mb-3">Web Scraping (Extração de Dados)</h3>
+                        <p class="text-gray-400 mb-4">Monitore concorrentes, extraia leads de sites, colete preços de mercado ou notícias automaticamente.</p>
+                        <ul class="text-sm text-gray-500 space-y-2">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Monitoramento de Preços</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Geração de Leads B2B</li>
+                        </ul>
+                    </div>
+
+                    <div class="group p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1">
+                        <i data-lucide="webhook" class="text-brand w-10 h-10 mb-6 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-2xl font-bold mb-3">Integração de Sistemas (APIs)</h3>
+                        <p class="text-gray-400 mb-4">Faça seus softwares conversarem. Conecto seu CRM, ERP, ferramentas de E-mail Marketing e planilhas.</p>
+                        <ul class="text-sm text-gray-500 space-y-2">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> CRM para Planilha (vice-versa)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Notificações Automáticas (Slack/Teams)</li>
+                        </ul>
+                    </div>
+
+                    <div class="group p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1">
+                        <i data-lucide="bot" class="text-brand w-10 h-10 mb-6 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-2xl font-bold mb-3">Bots Operacionais (RPA)</h3>
+                        <p class="text-gray-400 mb-4">Robôs que simulam ações humanas no computador: abrir sites, fazer login, preencher formulários e baixar arquivos.</p>
+                        <ul class="text-sm text-gray-500 space-y-2">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Emissão de Notas Fiscais</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Cadastro de Produtos</li>
+                        </ul>
+                    </div>
+                     </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-darkbg-secondary border-y border-white/5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[600px] h-[600px] bg-brand-accent/10 rounded-full blur-[120px] -z-10"></div>
+
+            <div class="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold mb-8 leading-tight">Por que investir em automação personalizada?</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="bg-brand/20 p-3 rounded-lg h-fit">
+                                <i data-lucide="trending-up" class="text-brand w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2">ROI Imediato</h4>
+                                <p class="text-gray-400">O investimento se paga rapidamente apenas com as horas de trabalho economizadas da sua equipe.</p>
+                            </div>
+                        </div>
+                        
+                         <div class="flex gap-4">
+                            <div class="bg-brand/20 p-3 rounded-lg h-fit">
+                                <i data-lucide="shield-check" class="text-brand w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2">Confiabilidade Total</h4>
+                                <p class="text-gray-400">Scripts não ficam cansados, não se distraem e executam a mesma tarefa 1000 vezes com 100% de precisão.</p>
+                            </div>
+                        </div>
+
+                         <div class="flex gap-4">
+                            <div class="bg-brand/20 p-3 rounded-lg h-fit">
+                                <i data-lucide="code-2" class="text-brand w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2">Feito para o SEU fluxo</h4>
+                                <p class="text-gray-400">Não é um software de prateleira. Eu analiso seu processo específico e construo a solução exata para ele.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-br from-brand to-brand-accent rounded-2xl blur opacity-30 group-hover:opacity-70 transition duration-1000 group-hover:duration-200"></div>
+    
+                            <img 
+                                src="Imagens/Gemini_Generated_Image_w5gxx6w5gxx6w5gx.jpg" 
+                                alt="Foto do nosso CEO - Rennan de Sousa, especialista em automação Python" 
+                                class="relative rounded-2xl shadow-2xl shadow-brand/20 w-full h-[500px] object-cover object-[center_25%] border border-white/10 rotate-3 transform group-hover:rotate-0 transition-all duration-500"
+                            >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <section id="processo" class="py-24">
+            <div class="container mx-auto px-6 md:px-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-16">Como funciona o processo</h2>
+                
+                <div class="grid md:grid-cols-4 gap-8 relative">
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-white/10 -z-10 -translate-y-6"></div>
+
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-brand text-white rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-brand/30">1</div>
+                        <h3 class="text-xl font-bold mb-3">Consultoria Gratuita</h3>
+                        <p class="text-gray-400">Conversamos para entender seus gargalos e identificar as melhores oportunidades de automação.</p>
+                    </div>
+                     <div class="relative z-10 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-darkbg-secondary border border-brand text-brand rounded-2xl flex items-center justify-center text-2xl font-bold mb-6">2</div>
+                        <h3 class="text-xl font-bold mb-3">Planejamento e Proposta</h3>
+                        <p class="text-gray-400">Desenho o fluxo da solução ideal e apresento um orçamento claro e um cronograma.</p>
+                    </div>
+                     <div class="relative z-10 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-darkbg-secondary border border-brand text-brand rounded-2xl flex items-center justify-center text-2xl font-bold mb-6">3</div>
+                        <h3 class="text-xl font-bold mb-3">Desenvolvimento (Python)</h3>
+                        <p class="text-gray-400">Eu programo seu robô personalizado, realizando testes rigorosos de qualidade.</p>
+                    </div>
+                     <div class="relative z-10 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-darkbg-secondary border border-brand text-brand rounded-2xl flex items-center justify-center text-2xl font-bold mb-6">4</div>
+                        <h3 class="text-xl font-bold mb-3">Entrega e Suporte</h3>
+                        <p class="text-gray-400">Implementação da solução e treinamento da sua equipe, com garantia de funcionamento.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="contato" class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-dark to-darkbg -z-20"></div>
+            <div class="absolute inset-0 bg-grid-pattern opacity-10 -z-10"></div>
+
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="max-w-4xl mx-auto bg-darkbg/50 backdrop-blur-lg p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white">Pronto para recuperar seu tempo?</h2>
+                        <p class="text-gray-300 text-lg">Agende uma consultoria rápida de 15 minutos. Sem compromisso. Vamos descobrir quanto tempo você pode economizar.</p>
+                    </div>
+
+                    <form class="space-y-4 max-w-lg mx-auto">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Seu Nome" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition">
+                            <input type="email" placeholder="Seu E-mail Corporativo" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition">
+                        </div>
+                        <textarea rows="4" placeholder="Descreva brevemente o processo que deseja automatizar..." class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition resize-none"></textarea>
+                        
+                        <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-bold text-lg px-6 py-4 rounded-lg transition-all duration-300 shadow-lg shadow-brand/20 flex items-center justify-center gap-2">
+                            Solicitar Consultoria Gratuita
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                        <p class="text-xs text-center text-gray-500 mt-4">Geralmente respondo em menos de 24h úteis.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-darkbg-secondary py-12 border-t border-white/5 text-gray-400 text-sm">
+        <div class="container mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <a href="#" class="text-lg font-bold text-white flex items-center gap-2 mb-2">
+                    <i data-lucide="terminal" class="text-brand w-5 h-5"></i>
+                    <span>PyAutomate.</span>
+                </a>
+                <p>Soluções de automação que impulsionam negócios.</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-brand transition">LinkedIn</a>
+                <a href="#" class="hover:text-brand transition">GitHub</a>
+                <a href="mailto:seuemail@exemplo.com" class="hover:text-brand transition">Email</a>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 md:px-12 text-center mt-8 pt-8 border-t border-white/5">
+            <p>© 2023 PyAutomate Services. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+
+        // Script simples para o Menu Mobile
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+    
+    <style>
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+            opacity: 0; /* Começa invisível */
+        }
+    </style>
+</body>
+</html>
